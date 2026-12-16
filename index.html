@@ -1335,13 +1335,14 @@ if(!$('gate').hidden)showGate(gMode);
  (async()=>{const P=C.PushNotifications;if(!P)return;try{let s=await P.checkPermissions();if(s.receive==='prompt'||s.receive==='prompt-with-rationale')s=await P.requestPermissions();if(s.receive!=='granted')return;
   P.addListener('registration',t=>window._fcm=t.value);await P.register();
   setInterval(()=>{if(user&&window._fcm&&window._fcmSaved!==user.uid){window._fcmSaved=user.uid;db.collection('users').doc(user.uid).update({fcm:window._fcm}).catch(()=>{window._fcmSaved=null})}},4000)}catch(e){console.warn('push',e)}})()})();
-async function nativeInv(){const b64=await new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result.split(',')[1]);f.readAsDataURL(invFile)});
- const w=await Capacitor.Plugins.Filesystem.writeFile({path:invFile.name,data:b64,directory:'CACHE'});
- await Capacitor.Plugins.Share.share({title:'فاتورة',url:w.uri,dialogTitle:'مشاركة أو حفظ الفاتورة'})}
+async function nativeInv(){const o=window.invO;if(!o)throw Error('x');const no=o.id.slice(-6).toUpperCase();
+ const t=`فاتورة #${no} - مؤسسة الملك التجارية\nالتاريخ: ${dl(o.createdAt)}\n`+(o.items||[]).map(i=>`- ${i.name} × ${i.qty} = ${money(i.price*i.qty)}`).join('\n')+`\nالتوصيل: ${money(o.shipping)}`+(o.discount?`\nالخصم: -${money(o.discount)}`:'')+`\nالإجمالي: ${money(o.total)}\n${SITE_URL}`;
+ await Capacitor.Plugins.Share.share({title:'فاتورة',text:t,dialogTitle:'مشاركة الفاتورة'})}
+const invoice0=invoice;invoice=async function(id){window.invO=ORD[id];return invoice0(id)};
 const shareInv0=shareInv,saveInv0=saveInv,printInv0=printInv;
 shareInv=async function(){if(!isNat())return shareInv0();try{await nativeInv()}catch(e){if(!/cancel/i.test(e.message||''))toast('تعذّرت المشاركة',1)}};
 saveInv=function(){return isNat()?shareInv():saveInv0()};
-printInv=function(){return isNat()?(toast('اختر "طباعة" من قائمة المشاركة'),shareInv()):printInv0()};
+printInv=function(){return isNat()?(toast('الطباعة غير متاحة داخل التطبيق، شارك الفاتورة بدلاً منها'),shareInv()):printInv0()};
 </script>
 </body>
 </html>
