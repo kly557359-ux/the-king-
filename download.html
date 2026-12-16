@@ -1,0 +1,22 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0E0D0C">
+<title>تحميل تطبيق مؤسسة الملك التجارية</title><link rel="icon" href="icon-192.png"><link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box;margin:0}body{font-family:Tajawal,Tahoma,sans-serif;background:radial-gradient(700px 360px at 50% -80px,#3a2616,#0E0D0C 70%) #0E0D0C;color:#F3EDE6;line-height:1.7;padding:24px 16px 40px}
+main{max-width:520px;margin:auto;display:flex;flex-direction:column;gap:14px}.c{background:#1A1816;border:1px solid #2E2925;border-radius:18px;padding:18px}
+.logo{width:96px;height:96px;border-radius:26px;border:2px solid #5A3E2B;display:block;margin:8px auto 10px}h1{font-size:25px;text-align:center;color:#D99A6C}.t{text-align:center;color:#A39A90}
+h2{font-size:17px;color:#D99A6C;margin-bottom:8px}.b{display:block;text-align:center;text-decoration:none;font:700 16px Tajawal,sans-serif;padding:14px;border-radius:14px;background:#C8875A;color:#1A1210;border:0;width:100%;cursor:pointer}.b.o{background:#24201C;color:#F3EDE6;border:1px solid #2E2925}
+.b:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #D99A6C;outline-offset:2px}ul{padding-inline-start:20px;color:#CFC6BC}li{margin:4px 0}summary{cursor:pointer;font-weight:700;padding:6px 0}details p{color:#CFC6BC;margin-top:6px}
+.q{background:#fff;border-radius:14px;padding:10px;width:170px;margin:10px auto 0}.q svg{display:block;width:100%;height:auto}.n{white-space:pre-wrap;color:#CFC6BC;margin:6px 0 12px}.s{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.s a{flex:1;min-width:120px;padding:10px}
+footer{text-align:center;color:#A39A90;font-size:12px}</style></head><body><main>
+<div><img class="logo" src="icon-192.png" alt="شعار مؤسسة الملك التجارية"><h1>مؤسسة الملك التجارية</h1><p class="t">تسوّق بثقة وسهولة، وحمّل التطبيق على هاتفك</p></div>
+<div class="c"><h2>افتح المتجر الآن</h2><a class="b" href="./">فتح المتجر</a><button class="b o" id="inst" style="margin-top:8px">تثبيت على الهاتف</button>
+<details><summary>طريقة التثبيت</summary><p>على Android افتح الصفحة من Chrome ثم اضغط "تثبيت". على iPhone افتحها من Safari، ثم زر المشاركة، ثم "إضافة إلى الشاشة الرئيسية".</p></details></div>
+<div class="c" id="apk"><h2>نسخة Android (APK)</h2><p class="t" id="av">جارٍ التحقق من آخر إصدار...</p></div>
+<div class="c"><h2>لماذا التطبيق؟</h2><ul><li>طلب سريع وتتبع لحظي لحالة طلبك</li><li>محفظة لشحن الرصيد والدفع بنقرة</li><li>عروض مؤقتة وكوبونات خصم</li><li>دعم فني مباشر من التطبيق</li></ul></div>
+<div class="c"><h2>تواصل معنا</h2><div class="s"><a class="b o" href="https://wa.me/963964760023" rel="noopener">واتساب</a><a class="b o" href="https://t.me/EST_KING_TRADING" rel="noopener">تيليغرام</a><a class="b o" href="https://www.facebook.com/share/19wxC72N59/" rel="noopener">فيسبوك</a></div></div>
+<footer>جميع الحقوق محفوظة · مؤسسة الملك التجارية</footer></main>
+<script>let d=null;const i=document.getElementById('inst');addEventListener('beforeinstallprompt',e=>{e.preventDefault();d=e});
+i.onclick=()=>d?(d.prompt(),d=null):i.nextElementSibling.open=true;
+(async()=>{const v=document.getElementById('av');try{const r=await fetch('https://firestore.googleapis.com/v1/projects/matjark-a7d67/databases/(default)/documents/app_releases?pageSize=50');if(!r.ok)throw 0;
+const g=x=>x&&(x.stringValue??x.integerValue),l=((await r.json()).documents||[]).map(x=>x.fields||{}).sort((a,b)=>(+g(b.createdAt)||0)-(+g(a.createdAt)||0)),x=l[0],u=x&&g(x.url);
+if(!x||!/^https:\/\//i.test(u||''))throw 0;v.textContent='آخر إصدار: '+g(x.version);const n=document.createElement('p'),a=document.createElement('a');n.className='n';n.textContent=g(x.notes)||'';a.className='b';a.href=u;a.rel='noopener';a.textContent='تحميل التطبيق';v.after(n,a)}
+catch{v.textContent='رابط التحميل غير متاح حالياً. يمكنك استخدام المتجر أو تثبيته من المتصفح.'}})();</script></body></html>
