@@ -1081,12 +1081,15 @@ window.applyCp=async function(){
 function locShow(){['locm','locm2'].forEach(i=>{const m=$(i);if(m)m.textContent=LOC?'✓ تم تحديد موقعك على الخريطة':''})}
 window.getLoc=function(tid,cid){
   if(!navigator.geolocation)return toast('جهازك لا يدعم تحديد الموقع',1);toast('جارٍ تحديد موقعك...');
-  navigator.geolocation.getCurrentPosition(async p=>{LOC={lat:+p.coords.latitude.toFixed(6),lng:+p.coords.longitude.toFixed(6)};locShow();
+  const ok=async p=>{LOC={lat:+p.coords.latitude.toFixed(6),lng:+p.coords.longitude.toFixed(6)};locShow();
     try{const c=new AbortController();setTimeout(()=>c.abort(),5000);const r=await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&accept-language=ar&lat=${LOC.lat}&lon=${LOC.lng}`,{signal:c.signal}),a=(await r.json()).address||{};
       const city=a.city||a.town||a.village||a.state||'',st=[a.suburb||a.neighbourhood,a.road].filter(Boolean).join('، ');
       if(cid){if(city&&$(cid))$(cid).value=city;if(st&&$(tid))$(tid).value=st}else if($(tid)&&(city||st))$(tid).value=[city,st].filter(Boolean).join('، ')}catch{}
-    toast('تم تحديد موقعك')},
-  e=>toast(e.code===1?'اسمح للمتصفح بالوصول إلى موقعك ثم أعد المحاولة':'تعذّر تحديد الموقع',1),{enableHighAccuracy:true,timeout:15000,maximumAge:60000})};
+    toast('تم تحديد موقعك')};
+  const fail=e=>toast(e.code===1?'شغّل الموقع واسمح للتطبيق بالوصول إليه ثم أعد المحاولة':'تعذّر تحديد الموقع',1);
+  navigator.geolocation.getCurrentPosition(ok,e=>{if(e.code===1)return fail(e);
+    navigator.geolocation.getCurrentPosition(ok,fail,{enableHighAccuracy:false,timeout:20000,maximumAge:600000})},
+    {enableHighAccuracy:true,timeout:15000,maximumAge:60000})};
 const _pc2=prepCheckout;prepCheckout=function(){CP=null;_pc2();const a=user&&user.address;if(a&&a.lat)LOC={lat:a.lat,lng:a.lng};
   if(!$('cpi')){$('payBtn').insertAdjacentHTML('beforebegin','<div class="fg"><label>كود الخصم</label><div class="row"><input id="cpi" dir="ltr" autocomplete="off" placeholder="CODE" style="text-transform:uppercase"><button class="btn o" id="cpb" style="width:auto;flex:none" onclick="applyCp()">تطبيق</button></div><div id="cpm"></div></div>');
     $('adr').closest('.fg').insertAdjacentHTML('afterend','<div class="fg"><button class="btn o" onclick="getLoc(\'adr\')">حدد موقعي تلقائياً</button><div id="locm" style="font-size:12px;color:var(--ac2);margin-top:6px"></div></div>')}
@@ -1331,7 +1334,7 @@ if(!$('gate').hidden)showGate(gMode);
 <script>
 /* ميزات التطبيق الأصلي (APK) */
 (function(){if(!isNat())return;const C=Capacitor.Plugins;
- if(C.Geolocation)navigator.geolocation.getCurrentPosition=async(ok,err)=>{try{await C.Geolocation.requestPermissions();ok(await C.Geolocation.getCurrentPosition({enableHighAccuracy:true,timeout:15000}))}catch(e){err&&err({code:1})}};
+ if(C.Geolocation)navigator.geolocation.getCurrentPosition=async(ok,err,o)=>{try{ok(await C.Geolocation.getCurrentPosition(o))}catch(e){err&&err({code:/GLOC-000[379]/.test(e.code||'')?1:2})}};
  (async()=>{const P=C.PushNotifications;if(!P)return;try{let s=await P.checkPermissions();if(s.receive==='prompt'||s.receive==='prompt-with-rationale')s=await P.requestPermissions();if(s.receive!=='granted')return;
   P.addListener('registration',t=>window._fcm=t.value);await P.register();
   setInterval(()=>{if(user&&window._fcm&&window._fcmSaved!==user.uid){window._fcmSaved=user.uid;db.collection('users').doc(user.uid).update({fcm:window._fcm}).catch(()=>{window._fcmSaved=null})}},4000)}catch(e){console.warn('push',e)}})()})();
